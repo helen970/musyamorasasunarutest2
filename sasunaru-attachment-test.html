@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кто ты в отношениях — SasuNaru Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --anxious: #f97316;
+  --avoidant: #818cf8;
+  --secure: #34d399;
+  --disorganized: #e879f9;
+  --bg: #060610;
+  --card: #0d0d1f;
+  --card2: #111128;
+  --border: rgba(255,255,255,0.07);
+  --text: #e2e8f0;
+  --muted: #64748b;
+}
+* { margin:0;padding:0;box-sizing:border-box; }
+body { font-family:'Crimson Pro',Georgia,serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed;inset:0;
+  background: radial-gradient(700px at 10% 20%, rgba(129,140,248,0.07) 0%,transparent 60%),
+              radial-gradient(700px at 90% 80%, rgba(249,115,22,0.06) 0%,transparent 60%),
+              radial-gradient(400px at 50% 50%, rgba(232,121,249,0.04) 0%,transparent 60%);
+  pointer-events:none;z-index:0; }
+
+.wrap { max-width:700px;margin:0 auto;padding:48px 24px 80px;position:relative;z-index:1; }
+
+/* AGE GATE */
+.agegate { text-align:center; padding:60px 20px; animation:fadeUp 0.6s ease both; }
+.agegate h2 { font-family:'Cinzel',serif; font-size:22px; margin-bottom:16px; color:#f1f5f9; }
+.agegate p { font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.6; }
+.age-btns { display:flex;gap:12px;justify-content:center; }
+.age-btn { padding:13px 32px;border-radius:10px;border:1px solid;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;cursor:pointer;transition:all 0.2s; }
+.age-btn.yes { border-color:rgba(52,211,153,0.4);color:var(--secure);background:rgba(52,211,153,0.07); }
+.age-btn.yes:hover { background:rgba(52,211,153,0.14); }
+.age-btn.no { border-color:var(--border);color:var(--muted);background:transparent; }
+.age-btn.no:hover { border-color:rgba(255,255,255,0.15);color:#94a3b8; }
+
+/* INTRO */
+.intro { text-align:center;margin-bottom:48px;animation:fadeUp 0.8s ease both; }
+.symbols { display:flex;justify-content:center;gap:28px;margin-bottom:24px; }
+.sym { font-size:44px;opacity:0.1;animation:breathe 5s ease-in-out infinite; }
+.sym:nth-child(2){animation-delay:1.5s;} .sym:nth-child(3){animation-delay:3s;}
+@keyframes breathe{0%,100%{opacity:0.1}50%{opacity:0.2}}
+.eyebrow{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--muted);margin-bottom:14px;}
+.intro h1{font-family:'Cinzel',serif;font-size:clamp(20px,4.5vw,36px);font-weight:900;line-height:1.15;margin-bottom:16px;background:linear-gradient(135deg,#f1f5f9 0%,var(--avoidant) 40%,var(--anxious) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.intro p{font-size:16px;font-style:italic;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto;}
+
+/* PROGRESS */
+.prog{margin-bottom:22px;}
+.prog-meta{display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:8px;}
+.prog-track{height:2px;background:rgba(255,255,255,0.05);border-radius:1px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--avoidant),var(--disorganized),var(--anxious));transition:width 0.6s cubic-bezier(0.4,0,0.2,1);}
+
+/* CTX */
+.ctx{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px;font-style:italic;font-size:14px;color:#4a5568;line-height:1.6;animation:fadeUp 0.3s ease both;}
+.ctx-lbl{font-style:normal;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:#2d3748;display:block;margin-bottom:5px;}
+
+/* QCARD */
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.5);animation:fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both;position:relative;overflow:hidden;}
+.qcard::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(129,140,248,0.5),rgba(232,121,249,0.3),rgba(249,115,22,0.4),transparent);}
+.qlbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.qlbl::after{content:'';flex:1;height:1px;background:var(--border);}
+.qtext{font-family:'Cinzel',serif;font-size:clamp(13px,2.3vw,17px);font-weight:400;line-height:1.55;margin-bottom:24px;color:#f1f5f9;}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:20px;}
+.opt{display:grid;grid-template-columns:30px 1fr;align-items:start;gap:11px;padding:12px 14px 12px 11px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:9px;cursor:pointer;transition:all 0.18s;font-size:15px;line-height:1.5;color:#94a3b8;text-align:left;font-family:'Crimson Pro',serif;}
+.opt:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.12);color:#e2e8f0;transform:translateX(2px);}
+.opt-k{width:24px;height:24px;border-radius:5px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:9px;font-weight:700;flex-shrink:0;transition:all 0.18s;margin-top:3px;}
+.opt.sel{color:#e2e8f0;}
+.opt.sel-A{border-color:var(--anxious);background:rgba(249,115,22,0.08);} .opt.sel-A .opt-k{background:var(--anxious);color:#000;}
+.opt.sel-V{border-color:var(--avoidant);background:rgba(129,140,248,0.08);} .opt.sel-V .opt-k{background:var(--avoidant);color:#000;}
+.opt.sel-S{border-color:var(--secure);background:rgba(52,211,153,0.07);} .opt.sel-S .opt-k{background:var(--secure);color:#000;}
+.opt.sel-D{border-color:var(--disorganized);background:rgba(232,121,249,0.07);} .opt.sel-D .opt-k{background:var(--disorganized);color:#000;}
+
+.btn-next{width:100%;padding:13px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:9px;color:#475569;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;cursor:pointer;transition:all 0.2s;}
+.btn-next:not(:disabled):hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.16);color:#e2e8f0;}
+.btn-next:disabled{opacity:0.2;cursor:not-allowed;}
+.btn-next.ready{color:#e2e8f0;border-color:rgba(255,255,255,0.15);}
+
+/* RESULT */
+.result{animation:fadeUp 0.7s ease both;}
+.r-hero{text-align:center;margin-bottom:28px;}
+.r-icon{font-size:72px;display:block;margin-bottom:6px;animation:popIn 0.8s cubic-bezier(0.175,0.885,0.32,1.275) both;}
+.r-name{font-family:'Cinzel',serif;font-size:clamp(20px,4.5vw,34px);font-weight:900;margin-bottom:6px;}
+.r-name.A{background:linear-gradient(135deg,var(--anxious),#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.r-name.V{background:linear-gradient(135deg,var(--avoidant),#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.r-name.S{background:linear-gradient(135deg,var(--secure),#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.r-name.D{background:linear-gradient(135deg,var(--disorganized),#f0abfc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.r-sub{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.r-attach{font-size:12px;color:#334155;font-style:italic;margin-bottom:24px;}
+
+.score-block{background:var(--card2);border-radius:12px;padding:20px 22px;margin-bottom:16px;border:1px solid var(--border);}
+.score-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:var(--muted);margin-bottom:14px;text-transform:uppercase;}
+.srow{display:flex;align-items:center;gap:10px;margin-bottom:9px;} .srow:last-child{margin-bottom:0;}
+.slbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:#475569;width:85px;}
+.strack{flex:1;height:5px;background:rgba(255,255,255,0.04);border-radius:3px;overflow:hidden;}
+.sfill{height:100%;border-radius:3px;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);}
+.sfill.A{background:linear-gradient(90deg,var(--anxious),#fbbf24);}
+.sfill.V{background:linear-gradient(90deg,var(--avoidant),#c084fc);}
+.sfill.S{background:linear-gradient(90deg,var(--secure),#6ee7b7);}
+.sfill.D{background:linear-gradient(90deg,var(--disorganized),#f0abfc);}
+.spct{font-family:'Cinzel',serif;font-size:9px;color:var(--muted);width:28px;text-align:right;}
+
+.traits{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;justify-content:center;}
+.trait{padding:4px 11px;border-radius:20px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;border:1px solid;text-transform:uppercase;}
+.trait.A{border-color:rgba(249,115,22,0.4);color:var(--anxious);background:rgba(249,115,22,0.07);}
+.trait.V{border-color:rgba(129,140,248,0.4);color:var(--avoidant);background:rgba(129,140,248,0.07);}
+.trait.S{border-color:rgba(52,211,153,0.4);color:var(--secure);background:rgba(52,211,153,0.06);}
+.trait.D{border-color:rgba(232,121,249,0.4);color:var(--disorganized);background:rgba(232,121,249,0.06);}
+
+.desc-block{background:var(--card2);border-radius:12px;padding:24px;margin-bottom:14px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.desc-block::before{content:'';position:absolute;inset:0;pointer-events:none;}
+.desc-block.A::before{background:linear-gradient(135deg,rgba(249,115,22,0.05),transparent);}
+.desc-block.V::before{background:linear-gradient(135deg,rgba(129,140,248,0.05),transparent);}
+.desc-block.S::before{background:linear-gradient(135deg,rgba(52,211,153,0.04),transparent);}
+.desc-block.D::before{background:linear-gradient(135deg,rgba(232,121,249,0.04),transparent);}
+.desc-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:var(--muted);margin-bottom:12px;text-transform:uppercase;}
+.desc-text{font-size:15px;line-height:1.85;color:#94a3b8;}
+.desc-text p{margin-bottom:12px;} .desc-text p:last-child{margin-bottom:0;}
+.desc-text strong{color:#cbd5e1;font-weight:600;}
+.desc-text em{color:#64748b;}
+
+.sex-block{background:rgba(232,121,249,0.04);border:1px solid rgba(232,121,249,0.1);border-radius:12px;padding:20px 22px;margin-bottom:14px;}
+.sex-lbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:4px;color:rgba(232,121,249,0.5);margin-bottom:10px;text-transform:uppercase;}
+.sex-text{font-size:14px;line-height:1.75;color:#64748b;font-style:italic;}
+
+.nuance-block{border-left:2px solid rgba(255,255,255,0.06);padding:14px 18px;margin-bottom:16px;font-size:13px;font-style:italic;color:#334155;line-height:1.7;}
+
+.btn-restart{display:block;width:100%;padding:13px;background:transparent;border:1px solid rgba(255,255,255,0.07);border-radius:9px;color:#334155;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-bottom:12px;}
+.btn-restart:hover{border-color:rgba(255,255,255,0.14);color:#64748b;}
+.disclaimer{font-size:10px;color:#1e293b;line-height:1.6;text-align:center;font-style:italic;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(0.2)rotate(-6deg);opacity:0}70%{transform:scale(1.1)rotate(2deg)}100%{transform:scale(1)rotate(0);opacity:1}}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- AGE GATE -->
+<div id="agegate" class="agegate">
+  <h2>Подожди секунду</h2>
+  <p>Этот тест содержит взрослый контент — откровенные вопросы про секс, контроль и деструктивные паттерны.<br>Тебе есть 18?</p>
+  <div class="age-btns">
+    <button class="age-btn yes" onclick="startIntro()">Да, мне 18+</button>
+    <button class="age-btn no" onclick="document.body.innerHTML='<div style=text-align:center;padding:100px;font-family:serif;color:#64748b>окей 👋</div>'">Нет</button>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="intro" class="intro hidden">
+  <div class="symbols">
+    <span class="sym">佐</span><span class="sym">♥</span><span class="sym">鳴</span>
+  </div>
+  <div class="eyebrow">18+ · SasuNaru · Психотип привязанности</div>
+  <h1>Кто ты в отношениях — честно</h1>
+  <p>22 вопроса о ревности, контроле, сексе, конфликтах и о том, как ты любишь. Результаты прямые.</p>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <div class="prog">
+    <div class="prog-meta"><span id="qnum">01 / 22</span><span id="qpct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  </div>
+  <div class="ctx hidden" id="ctx"><span class="ctx-lbl">Ситуация</span><span id="ctx-text"></span></div>
+  <div class="qcard" id="qcard">
+    <div class="qlbl" id="qlbl">Вопрос 01</div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <button class="btn-next" id="btn-next" disabled onclick="next()">ДАЛЕЕ</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="result hidden"></div>
+
+</div>
+<script>
+// Типы привязанности адаптированные под SasuNaru:
+// A = Тревожная (anxious) — Наруто-паттерн
+// V = Избегающая (avoidant) — Саске-паттерн  
+// S = Надёжная (secure) — зрелая
+// D = Дезорганизованная (disorganized) — хочет близости и боится её одновременно
+
+const Qs = [
+  // РЕВНОСТЬ И КОНТРОЛЬ
+  {
+    ctx: null,
+    text: "Партнёр весь вечер активно общается с кем-то привлекательным на вечеринке. Ты:",
+    opts: [
+      { t: "Слежу краем глаза. Внутри нарастает что-то неприятное, но молчу.", w:{A:2,V:0,S:0,D:1} },
+      { t: "Иду занимаюсь своим делом. Доверяю.", w:{A:0,V:1,S:3,D:0} },
+      { t: "Демонстративно флиртую с кем-то в ответ.", w:{A:1,V:0,S:0,D:3} },
+      { t: "Ухожу домой. Я не буду это терпеть.", w:{A:0,V:3,S:0,D:1} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Партнёр не ответил на сообщение три часа. Телефон явно при нём — ты видел(а) онлайн. Ты:",
+    opts: [
+      { t: "Пишу снова. Потом ещё раз. Начинаю прокручивать сценарии.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Откладываю телефон. Если что-то важное — напишет.", w:{A:0,V:2,S:2,D:0} },
+      { t: "Злюсь, но жду. Когда ответит — скажу что это неприемлемо.", w:{A:1,V:0,S:2,D:1} },
+      { t: "Исчезаю сам(а). Посмотрим кто кого.", w:{A:0,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Тебе некомфортно от дружбы партнёра с его/её бывшим(ей). Ты:",
+    opts: [
+      { t: "Прошу прекратить общение. Это нормальная просьба.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Говорю что мне некомфортно и объясняю почему. Дальше — его/её решение.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Молчу, но начинаю вести себя холоднее.", w:{A:0,V:2,S:0,D:2} },
+      { t: "Мне неприятно, но я понимаю что это моя проблема — работаю с собой.", w:{A:0,V:0,S:3,D:0} }
+    ]
+  },
+
+  // ИГНОР И ДИСТАНЦИЯ
+  {
+    ctx: "Саске неделями молчит. Наруто не понимает что происходит.",
+    text: "Партнёр вдруг стал холоднее — без объяснений. Что делаешь?",
+    opts: [
+      { t: "Пытаюсь выяснить. Спрашиваю, предлагаю поговорить, ищу причину в себе.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Жду. Если захочет — скажет.", w:{A:0,V:3,S:1,D:0} },
+      { t: "Говорю: «я замечаю что что-то изменилось, хочу понять».", w:{A:0,V:0,S:3,D:0} },
+      { t: "Становлюсь холоднее в ответ. Зачем мне первым(ой)?", w:{A:0,V:2,S:0,D:2} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Тебя игнорируют после конфликта. Прошло два дня. Ты:",
+    opts: [
+      { t: "Не выдерживаю — пишу первым(ой). Тишина невыносима.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Окей, мне тоже нужно время. Когда будет готов(а) — поговорим.", w:{A:0,V:1,S:3,D:0} },
+      { t: "Злюсь всё больше. Это манипуляция.", w:{A:1,V:0,S:1,D:2} },
+      { t: "Облегчение честно. Не нужно ни с кем разговаривать.", w:{A:0,V:3,S:0,D:1} }
+    ]
+  },
+
+  // КОНФЛИКТЫ
+  {
+    ctx: null,
+    text: "В разгаре конфликта партнёр говорит что-то очень обидное. Ты:",
+    opts: [
+      { t: "Отвечаю тем же или хуже. В такие моменты не думаю.", w:{A:2,V:0,S:0,D:3} },
+      { t: "Замолкаю и ухожу. Лучше не продолжать.", w:{A:0,V:3,S:1,D:0} },
+      { t: "Говорю что это больно и что так нельзя. Продолжаем разговор.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Плачу или срываюсь — потом стыдно.", w:{A:3,V:0,S:0,D:1} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "После серьёзного конфликта, который так и не разрешился, ты:",
+    opts: [
+      { t: "Инициирую мир — не важно кто виноват, главное чтобы всё было окей.", w:{A:3,V:0,S:0,D:0} },
+      { t: "Жду пока партнёр придёт. Я не буду первым(ой).", w:{A:0,V:3,S:0,D:1} },
+      { t: "Предлагаю спокойно поговорить когда оба остынем.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Делаю вид что ничего не было. Авось само рассосётся.", w:{A:1,V:1,S:0,D:2} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Партнёр говорит тебе в глаза что-то, что ты не хочешь слышать о себе. Честная первая реакция:",
+    opts: [
+      { t: "Защищаюсь. Внутри знаю что он/она права, но признавать не буду.", w:{A:1,V:2,S:0,D:2} },
+      { t: "Больно. Но слушаю — потому что это важно.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Начинаю копаться в себе и накручиваться.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Ухожу в молчание. Не готов(а) это обсуждать.", w:{A:0,V:3,S:0,D:0} }
+    ]
+  },
+
+  // ПРИВЯЗАННОСТЬ И СЛИЯНИЕ
+  {
+    ctx: null,
+    text: "Насколько тебе важно «быть нужным(ой)» в отношениях — честно?",
+    opts: [
+      { t: "Очень важно. Если я не нужен(на) — зачем я здесь?", w:{A:3,V:0,S:0,D:1} },
+      { t: "Не особо. Мне важно чтобы мне было хорошо — независимо.", w:{A:0,V:3,S:0,D:0} },
+      { t: "Важно, но это не единственная причина быть вместе.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Хочу быть нужным(ой) и одновременно пугаюсь зависимости.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: "Наруто буквально строит свою идентичность вокруг связи с Саске.",
+    text: "Бывало ли что ты терял(а) себя в отношениях — свои интересы, друзей, взгляды?",
+    opts: [
+      { t: "Да. И я это замечаю только когда всё заканчивается.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Нет — я всегда остаюсь собой. Даже если это создаёт дистанцию.", w:{A:0,V:3,S:0,D:0} },
+      { t: "Слегка — но стараюсь это отслеживать.", w:{A:1,V:0,S:2,D:1} },
+      { t: "Нет — просто потому что не подпускаю настолько близко.", w:{A:0,V:2,S:0,D:2} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Партнёр говорит что ему/ей нужно больше личного пространства. Твоя реакция внутри:",
+    opts: [
+      { t: "«Что я сделал(а) не так?» Начинаю тревожиться.", w:{A:3,V:0,S:0,D:1} },
+      { t: "«Наконец-то.» Мне тоже нужен воздух.", w:{A:0,V:3,S:0,D:0} },
+      { t: "Понимаю и поддерживаю. У каждого должно быть своё.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Обижаюсь, но молчу. Значит я недостаточно важен(на).", w:{A:2,V:0,S:0,D:2} }
+    ]
+  },
+
+  // КАК ПРОЯВЛЯЕШЬ ЛЮБОВЬ / ЗАБОТУ
+  {
+    ctx: null,
+    text: "Как ты обычно показываешь что тебе важен человек?",
+    opts: [
+      { t: "Делаю всё чтобы он/она чувствовал(а) что я рядом — постоянно.", w:{A:3,V:0,S:0,D:0} },
+      { t: "Действиями, не словами. Слова даются тяжело.", w:{A:0,V:3,S:0,D:0} },
+      { t: "Говорю прямо и показываю — и словами и действиями.", w:{A:0,V:0,S:3,D:0} },
+      { t: "По-разному. Иногда очень интенсивно, иногда исчезаю.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Партнёр расстроен — не из-за тебя. Ты:",
+    opts: [
+      { t: "Пытаюсь помочь, поддержать, решить. Не могу просто наблюдать.", w:{A:2,V:0,S:1,D:0} },
+      { t: "Даю пространство. Если захочет — скажет.", w:{A:0,V:3,S:1,D:0} },
+      { t: "Спрашиваю как он/она — и реагирую на ответ.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Не знаю как реагировать правильно — злюсь на себя.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+
+  // ПОЛОЖЕНИЕ / ДОМИНИРОВАНИЕ
+  {
+    ctx: null,
+    text: "В отношениях тебе комфортнее...",
+    opts: [
+      { t: "Вести — принимать решения, задавать тон, быть опорой.", w:{A:1,V:2,S:1,D:1} },
+      { t: "Быть ведомым(ой) — доверять, следовать, не нести всё одному.", w:{A:2,V:0,S:1,D:1} },
+      { t: "Партнёрство без ролей — ситуативно.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Мне сложно в обеих ролях — то хочу контролировать, то растворяюсь.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Партнёр принимает важное решение без тебя — не советуясь. Ты:",
+    opts: [
+      { t: "Обижаюсь. Почему не спросил(а)? Я же рядом.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Нормально. Это его/её жизнь.", w:{A:0,V:3,S:1,D:0} },
+      { t: "Если это касается нас — скажу. Если нет — его/её дело.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Злюсь, но ничего не говорю. Запомню.", w:{A:0,V:2,S:0,D:2} }
+    ]
+  },
+
+  // СЕКС И БЛИЗОСТЬ
+  {
+    ctx: null,
+    text: "Для тебя секс в отношениях — это прежде всего...",
+    opts: [
+      { t: "Способ почувствовать близость и что меня хотят.", w:{A:3,V:0,S:0,D:1} },
+      { t: "Физическое удовольствие. Эмоции отдельно.", w:{A:0,V:3,S:0,D:0} },
+      { t: "И то и другое — физическое и эмоциональное вместе.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Иногда хочу близости, иногда дистанции — зависит от состояния.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "После близости тебе хочется...",
+    opts: [
+      { t: "Остаться рядом как можно дольше. Обниматься, говорить, не отпускать.", w:{A:3,V:0,S:1,D:0} },
+      { t: "Своего пространства. Не потому что плохо — просто нужно восстановиться.", w:{A:0,V:3,S:0,D:0} },
+      { t: "По-разному — читаю настроение партнёра и своё.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Часто накатывает тревога или пустота — и непонятно откуда.", w:{A:1,V:1,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Тебе важно чтобы партнёр проявлял инициативу в сексе?",
+    opts: [
+      { t: "Да — это для меня сигнал что меня хотят и я нужен(на).", w:{A:3,V:0,S:0,D:1} },
+      { t: "Нет — мне нравится инициировать самому(ой).", w:{A:0,V:2,S:1,D:0} },
+      { t: "Хочу чтобы это было взаимно и ситуативно.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Мне сложно принимать инициативу — чувствую себя уязвимым(ой).", w:{A:0,V:1,S:0,D:3} }
+    ]
+  },
+
+  // НАСИЛИЕ И ДЕСТРУКТИВНОСТЬ
+  {
+    ctx: "В каноне у них буквально попытки убить друг друга. Фандом это романтизирует.",
+    text: "Ты замечал(а) в себе или в отношениях что напряжение/боль ощущается как что-то «живое» — что без этого скучно?",
+    opts: [
+      { t: "Да. Спокойные отношения кажутся мне пресными.", w:{A:2,V:0,S:0,D:3} },
+      { t: "Нет. Мне нужен покой, а не качели.", w:{A:0,V:2,S:2,D:0} },
+      { t: "Страсть — да, но не боль. Это разные вещи.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Честно — я притягиваю конфликтных людей. Не знаю почему.", w:{A:1,V:0,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Бывало ли что ты делал(а) что-то намеренно — чтобы задеть партнёра, вызвать реакцию, проверить?",
+    opts: [
+      { t: "Да. Иногда мне нужно было убедиться что меня заметят.", w:{A:2,V:0,S:0,D:3} },
+      { t: "Нет — мне проще уйти чем провоцировать.", w:{A:0,V:3,S:0,D:0} },
+      { t: "Нет. Это нечестно по отношению к партнёру.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Бывало. Потом было стыдно но в моменте не мог(ла) остановиться.", w:{A:1,V:0,S:0,D:3} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Если партнёр поднимает голос или говорит жёстко — ты:",
+    opts: [
+      { t: "Отвечаю тем же или ещё жёстче.", w:{A:2,V:0,S:0,D:2} },
+      { t: "Замолкаю и ухожу. Потом долго не возвращаюсь к теме.", w:{A:0,V:3,S:0,D:1} },
+      { t: "Говорю что так нельзя и прошу продолжить по-другому.", w:{A:0,V:0,S:3,D:0} },
+      { t: "Сжимаюсь. Потом долго прокручиваю — что я сделал(а) не так.", w:{A:3,V:0,S:0,D:1} }
+    ]
+  },
+  {
+    ctx: null,
+    text: "Последнее. Если честно — чего ты больше всего боишься в отношениях?",
+    opts: [
+      { t: "Что меня бросят. Что я окажусь один(одна).", w:{A:3,V:0,S:0,D:1} },
+      { t: "Что меня поглотят. Что я потеряю себя.", w:{A:0,V:3,S:0,D:1} },
+      { t: "Что я причиню боль. Или что мне причинят — и я не смогу с этим.", w:{A:0,V:0,S:1,D:3} },
+      { t: "Ничего конкретного. Или я просто не думаю об этом.", w:{A:0,V:2,S:1,D:0} }
+    ]
+  }
+];
+
+const TYPES = {
+  A: {
+    icon: "🌊",
+    name: "Тревожная привязанность",
+    sub: "Наруто-паттерн",
+    attach: "← тип привязанности по Боулби/Эйнсворт",
+    cls: "A",
+    traits: ["Страх брошенности","Гиперактивность","Слияние","Преданность","Тревога"],
+    sasunaru: "Ты — Наруто в своей тёмной версии. Не та которая «сила воли», а та которая «пожалуйста не уходи». Твоя привязанность интенсивная, громкая, и ты сам(а) от неё устаёшь.",
+    desc: [
+      "<strong>Твой главный страх — быть брошенным(ой).</strong> Не просто «неприятно» — а физически невыносимо. Отсюда проверки, ревность, сообщения которые ты потом хотел(а) бы не отправлять.",
+      "Ты читаешь знаки там где их нет. Партнёр немного холоднее — ты уже ищешь причину в себе. Три часа без ответа — ты уже придумал(а) три варианта что произошло.",
+      "<strong>В конфликтах</strong> ты либо взрываешься либо немедленно идёшь мириться — тишина невыносима. Иногда провоцируешь реакцию просто чтобы убедиться что тебя замечают.",
+      "Ты очень любящий(ая) человек. Проблема не в глубине чувств — проблема в том что ты принимаешь решения из страха, а не из любви. Это разные вещи."
+    ],
+    sex: "В сексе тебе важно чувствовать что тебя хотят — это буквально подтверждение что ты нужен(на). После близости хочешь остаться, обняться, не отпускать. Если партнёр дистанцируется после — это больно непропорционально.",
+    nuance: "Если у тебя много D — у тебя скорее дезорганизованная привязанность: одновременно хочешь близости и боишься её. Это часто формируется через непоследовательных значимых людей в детстве."
+  },
+  V: {
+    icon: "🏔️",
+    name: "Избегающая привязанность",
+    sub: "Саске-паттерн",
+    attach: "← тип привязанности по Боулби/Эйнсворт",
+    cls: "V",
+    traits: ["Дистанция","Самодостаточность","Закрытость","Контроль","Одиночество"],
+    sasunaru: "Ты — Саске. Не потому что крутой(ая) и загадочный(ая). А потому что близость для тебя ощущается как угроза — даже если ты сам(а) этого не осознаёшь.",
+    desc: [
+      "<strong>Ты научился(лась) не нуждаться.</strong> Это не сила характера — это адаптация. В какой-то момент стало безопаснее не зависеть ни от кого, чем зависеть и быть разочарованным(ой).",
+      "Когда партнёр становится слишком близким — ты начинаешь дистанцироваться. Не потому что не чувствуешь. А потому что чувствуешь слишком много и не знаешь что с этим делать.",
+      "<strong>В конфликтах</strong> ты уходишь в молчание. Это не манипуляция — тебе реально нужно выйти. Но со стороны это выглядит как наказание молчанием.",
+      "Ты причиняешь боль не жестокостью — а отсутствием. Люди рядом с тобой часто не понимают где они с тобой находятся. И это изматывает их."
+    ],
+    sex: "Для тебя секс скорее физический — эмоциональная близость во время и после даётся тяжелее. После близости тебе нужно пространство — и это нормально, но партнёр может воспринять это как отвержение.",
+    nuance: "Если у тебя много D — у тебя скорее дезорганизованная привязанность. Ты хочешь близости — просто очень хорошо это скрываешь даже от себя."
+  },
+  S: {
+    icon: "⚖️",
+    name: "Надёжная привязанность",
+    sub: "Тот кого в этой истории нет",
+    attach: "← тип привязанности по Боулби/Эйнсворт",
+    cls: "S",
+    traits: ["Безопасность","Честность","Границы","Доверие","Зрелость"],
+    sasunaru: "Ты — не персонаж этой истории. Ты тот(та) кто смотрит на SasuNaru и думает «они бы решили всё за один нормальный разговор». И ты прав(а).",
+    desc: [
+      "<strong>У тебя надёжная привязанность.</strong> Это не значит что ты не ревнуешь и тебе не бывает больно. Значит что ты умеешь с этим работать не разрушая всё вокруг.",
+      "Ты говоришь о своих чувствах прямо — не намёками, не через молчание, не через провокации. Это редкость. Серьёзно.",
+      "<strong>В конфликтах</strong> ты можешь остановиться, остыть и вернуться к разговору. Ты не бежишь мириться из страха и не замолкаешь на три дня из гордости.",
+      "Теневая сторона: иногда «здоровость» может быть рационализацией. Убедись что ты выбираешь зрелость — а не просто боишься близости настолько что выстроил(а) идеальную систему защиты под видом здоровья."
+    ],
+    sex: "Для тебя физическая и эмоциональная близость связаны, но ты умеешь разделять контексты. Можешь инициировать и принимать инициативу без тревоги. После секса — читаешь ситуацию и себя.",
+    nuance: "Если у тебя много A или V — ты скорее всего заработал(а) надёжную привязанность через работу над собой, а не получил(а) от природы. Это ещё ценнее."
+  },
+  D: {
+    icon: "🌪️",
+    name: "Дезорганизованная привязанность",
+    sub: "Хочу близости — и боюсь её",
+    attach: "← тип привязанности по Боулби/Эйнсворт",
+    cls: "D",
+    traits: ["Амбивалентность","Интенсивность","Хаос","Уязвимость","Глубина"],
+    sasunaru: "Ты — SasuNaru целиком. В одном человеке. Ты одновременно Наруто который тянется и Саске который отталкивает — и это происходит с одним и тем же партнёром в один и тот же день.",
+    desc: [
+      "<strong>Ты хочешь близости больше всего на свете — и она же тебя пугает больше всего.</strong> Это не противоречие и не слабость. Это дезорганизованная привязанность — и она формируется когда источник безопасности был одновременно источником боли.",
+      "Ты можешь быть очень интенсивным(ой) — а потом резко дистанцироваться. Не потому что ты манипулятор(ша). А потому что близость включает одновременно «хочу» и «опасно».",
+      "<strong>В конфликтах</strong> ты непредсказуем(а) — для партнёра и для себя. Можешь взорваться, потом исчезнуть, потом прийти с объятиями. Партнёру сложно понять где ты находишься.",
+      "Это самый сложный тип — но и самый глубокий. За этим хаосом обычно стоит человек с огромной способностью чувствовать. Работа с психологом здесь реально меняет жизнь — не как клише, а буквально."
+    ],
+    sex: "Секс для тебя эмоционально заряжен — иногда слишком. После близости может накатывать тревога, пустота или желание дистанцироваться — даже если было хорошо. Это диссоциация близости, и она лечится.",
+    nuance: "Дезорганизованная привязанность — не приговор. Это просто паттерн который сложился по причинам. Паттерны меняются."
+  }
+};
+
+let cur=0,sel=null,started=false;
+const sc={A:0,V:0,S:0,D:0};
+const KEYS=['А','Б','В','Г'];
+
+function startIntro(){
+  document.getElementById('agegate').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+  setTimeout(()=>{
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    render();
+  },2200);
+}
+
+function render(){
+  const q=Qs[cur];
+  document.getElementById('qnum').textContent=String(cur+1).padStart(2,'0')+' / '+Qs.length;
+  const pct=Math.round(cur/Qs.length*100);
+  document.getElementById('qpct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('qlbl').textContent='Вопрос '+String(cur+1).padStart(2,'0');
+  document.getElementById('qtext').textContent=q.text;
+  const ctx=document.getElementById('ctx');
+  if(q.ctx){ctx.classList.remove('hidden');document.getElementById('ctx-text').textContent=q.ctx;}
+  else ctx.classList.add('hidden');
+  const optsEl=document.getElementById('opts');
+  optsEl.innerHTML='';
+  sel=null;
+  const btn=document.getElementById('btn-next');
+  btn.disabled=true;btn.classList.remove('ready');
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="opt-k">${KEYS[i]}</span><span>${o.t}</span>`;
+    b.onclick=()=>pick(b,o.w);
+    optsEl.appendChild(b);
+  });
+  const card=document.getElementById('qcard');
+  card.style.animation='none';void card.offsetWidth;
+  card.style.animation='fadeUp 0.4s cubic-bezier(0.4,0,0.2,1) both';
+}
+
+function pick(btn,w){
+  document.querySelectorAll('.opt').forEach(o=>o.className='opt');
+  const dom=Object.entries(w).sort((a,b)=>b[1]-a[1])[0][0];
+  btn.classList.add('opt','sel','sel-'+dom);
+  sel=w;
+  const nb=document.getElementById('btn-next');
+  nb.disabled=false;nb.classList.add('ready');
+}
+
+function next(){
+  if(!sel)return;
+  Object.entries(sel).forEach(([k,v])=>sc[k]+=v);
+  cur++;
+  if(cur>=Qs.length){showResult();return;}
+  render();
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  const total=Object.values(sc).reduce((a,b)=>a+b,0);
+  const pcts={};
+  Object.entries(sc).forEach(([k,v])=>pcts[k]=total>0?Math.round(v/total*100):0);
+  const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  let winner=sorted[0][0];
+  const diff=(sorted[0][1]-sorted[1][1])/total;
+  // Умная логика: если близко
+  if(diff<0.1){
+    const top2=[sorted[0][0],sorted[1][0]].sort().join('');
+    if(top2==='AD')winner='D';
+    if(top2==='DV')winner='D';
+    if(top2==='AV')winner='D'; // амбивалентность A+V = дезорганизованная
+    if(top2==='DS')winner='S';
+    if(top2==='AS')winner='A';
+    if(top2==='SV')winner='S';
+  }
+  const d=TYPES[winner];
+  const res=document.getElementById('result');
+  res.classList.remove('hidden');
+  res.innerHTML=`
+    <div class="r-hero">
+      <span class="r-icon">${d.icon}</span>
+      <div class="r-name ${d.cls}">${d.name}</div>
+      <div class="r-sub">${d.sub}</div>
+      <div class="r-attach">${d.attach}</div>
+    </div>
+    <div class="score-block">
+      <div class="score-lbl">Распределение типов</div>
+      <div class="srow"><span class="slbl">🌊 Тревожный</span><div class="strack"><div class="sfill A" id="sA" style="width:0%"></div></div><span class="spct" id="pA">0%</span></div>
+      <div class="srow"><span class="slbl">🏔️ Избегающий</span><div class="strack"><div class="sfill V" id="sV" style="width:0%"></div></div><span class="spct" id="pV">0%</span></div>
+      <div class="srow"><span class="slbl">⚖️ Надёжный</span><div class="strack"><div class="sfill S" id="sS" style="width:0%"></div></div><span class="spct" id="pS">0%</span></div>
+      <div class="srow"><span class="slbl">🌪️ Дезорган.</span><div class="strack"><div class="sfill D" id="sD" style="width:0%"></div></div><span class="spct" id="pD">0%</span></div>
+    </div>
+    <div class="traits">${d.traits.map(t=>`<span class="trait ${d.cls}">${t}</span>`).join('')}</div>
+    <div class="desc-block ${d.cls}">
+      <div class="desc-lbl">SasuNaru — твой архетип</div>
+      <div class="desc-text"><p><em>${d.sasunaru}</em></p></div>
+    </div>
+    <div class="desc-block ${d.cls}">
+      <div class="desc-lbl">Твой паттерн в отношениях</div>
+      <div class="desc-text">${d.desc.map(p=>`<p>${p}</p>`).join('')}</div>
+    </div>
+    <div class="sex-block">
+      <div class="sex-lbl">Близость и секс</div>
+      <div class="sex-text">${d.sex}</div>
+    </div>
+    <div class="nuance-block">${d.nuance}</div>
+    <button class="btn-restart" onclick="restart()">↺ ПРОЙТИ ЗАНОВО</button>
+    <p class="disclaimer">Тест основан на теории привязанности Боулби–Эйнсворт. Развлекательный, но не пустой. Если что-то попало — это не совпадение.</p>
+  `;
+  setTimeout(()=>{
+    ['A','V','S','D'].forEach(k=>{
+      document.getElementById('s'+k).style.width=pcts[k]+'%';
+      document.getElementById('p'+k).textContent=pcts[k]+'%';
+    });
+  },400);
+}
+
+function restart(){
+  Object.keys(sc).forEach(k=>sc[k]=0);
+  cur=0;sel=null;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('result').innerHTML='';
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+}
+</script>
+</body>
+</html>
